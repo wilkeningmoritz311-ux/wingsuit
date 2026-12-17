@@ -19,7 +19,7 @@
 | [**docs/ARCHITECTURE.md**](docs/ARCHITECTURE.md) | System diagram, module breakdown, HTTP/SSE API, Worker NDJSON & Overlay UDP protocols |
 | [**docs/CONFIGURATION.md**](docs/CONFIGURATION.md) | Full `config.toml` reference, OpenAI-compatible endpoints & Ollama switching, hotkeys & env vars |
 | [**docs/BENCHMARKS.md**](docs/BENCHMARKS.md) | 20-case Windows E2E & Guide benchmark methodology, scores (`18/20` strict / `20/20` goal), latencies |
-| [**docs/FLOW_INTEGRATION.md**](docs/FLOW_INTEGRATION.md) | Optional hands-free voice dictation integration via `flow-voice` (`Ctrl+Alt+Space`) |
+| [**docs/VOICE_INTEGRATION.md**](docs/VOICE_INTEGRATION.md) | Optional hands-free voice control via local Whisper / external STT (`POST /api/dictate`) |
 | [**SECURITY.md**](SECURITY.md) | Localhost hardening (DNS-rebinding & CSRF guards), secret handling, permissions & kill-switch |
 | [**CONTRIBUTING.md**](CONTRIBUTING.md) | Development workflow, design rules, unit tests, static checks & E2E verification |
 
@@ -50,7 +50,7 @@ Upstream [`freefall`](https://github.com/walidboulanouar/freefall) is optimized 
 flowchart LR
     UI["Web UI / --app Cockpit<br/>(HTML/CSS/JS + SSE)"] -->|HTTP + SSE 127.0.0.1:8770| SRV["AppServer<br/>Host & Origin Guard"]
     TRAY["Windows System Tray<br/>(Shell_NotifyIconW)"] --> RUN["FreefallRunner<br/>State & History"]
-    VOICE["flow-voice (optional)<br/>Ctrl+Alt+Space"] -->|POST /api/dictate| SRV
+    VOICE["Local Whisper / STT (optional)<br/>Push-to-Talk"] -->|POST /api/dictate| SRV
     SRV --> RUN
     RUN -->|NDJSON stdin/stdout| WORK["WarmWorker<br/>(in freefall .venv)"]
     RUN -->|UDP localhost| OV["Aero-Glass Overlay<br/>Cursor, HUD, Snip, Quick-Bar"]
@@ -169,7 +169,7 @@ dir = "../freefall"                 # Resolved relative to config.toml
 | `Ctrl + Alt + S` | **Snip & Guide** — draw a rectangle over any screen region for 1:1 visual answers & screen annotations |
 | `Esc × 2` *(within 1 s)* | **Hardware Kill-Switch** — aborts active runs immediately and releases held keys |
 | `Enter` / `Ctrl + Enter` *(in Web UI)* | Submit **Live** task / submit read-only **Guide** task |
-| `Ctrl + Alt + Space` | Optional hands-free voice command via [`flow-voice`](docs/FLOW_INTEGRATION.md) (`"Stopp"` halts live runs) |
+| `Push-to-Talk` *(e.g. `Ctrl + Alt + Space`)* | Optional hands-free voice command via any local Whisper / STT client ([docs/VOICE_INTEGRATION.md](docs/VOICE_INTEGRATION.md); `"Stop"` / `"Stopp"` halts live runs) |
 
 ---
 

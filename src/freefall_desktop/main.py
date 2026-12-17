@@ -220,7 +220,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  Decider:   {pub['decider']} · UIA={'an' if settings.uia_enabled else 'aus'} · Thinking={'aus' if settings.disable_thinking else 'an'} · Permissions={'BYPASS (Fully Auto)' if settings.bypass_permissions else 'Confirm'}")
     print(f"  Worker:    {'warm' if settings.warm_worker else 'fallback'} · max. {settings.max_turns} Turns · Tray={'an' if tray else 'aus'}")
     print(f"  Hotkeys:   Quick-Bar {settings.quick_bar_hotkey or 'aus'} · Snip {settings.snip_hotkey or 'aus'}")
-    print("  Diktat:    Win+Alt (flow, normal) · Strg+Alt+Space (flow -> Freefall live)")
+    print("  Diktat:    POST /api/dictate (lokales Whisper / STT -> Freefall live)")
     print("  Beenden:   Tray -> Beenden oder Strg+C in diesem Fenster")
     print("=" * 62, flush=True)
 

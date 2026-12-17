@@ -1025,7 +1025,7 @@ class FreefallRunner:
             pass
         self._kill_tree(proc)
 
-    # -- Diktat von flow -------------------------------------------------------
+    # -- Externes Diktat (Whisper / STT -> /api/dictate) -----------------------
     def submit_dictation(self, text: str, autostart: bool = True) -> dict:
         text = (text or "").strip()
         if not text:
