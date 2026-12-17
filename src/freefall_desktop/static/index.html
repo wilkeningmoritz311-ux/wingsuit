@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,26 +21,27 @@
         </div>
         <div>
           <h1>Wingsuit <span>for Freefall</span></h1>
-          <p class="tagline">Schneller Windows-Agent · OpenAI-Compat &amp; Ollama · Sofortbefehle · Guide-Overlay</p>
+          <p class="tagline" data-i18n="tagline">Fast Windows agent · OpenAI-Compat &amp; Ollama · Instant macros · Guide overlay</p>
         </div>
       </div>
+
       <div class="top-right">
         <div class="pill-row">
-          <div id="workerPill" class="worker-pill starting" title="Status des warmen Hintergrund-Workers">
-            <span class="dot"></span><span id="workerText">Worker startet …</span>
+          <div id="workerPill" class="worker-pill starting" data-i18n-title="worker.title" title="Status of the warm background worker">
+            <span class="dot"></span><span id="workerText" data-i18n="worker.starting">Worker starting …</span>
           </div>
           <div id="statusPill" class="status-pill idle" aria-live="polite">
-            <span class="dot"></span><span id="statusText">Verbinde …</span>
+            <span class="dot"></span><span id="statusText" data-i18n="status.connecting">Connecting …</span>
           </div>
         </div>
         <div class="hotkey-hint">
-          <span><kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd> Quick-Bar</span>
+          <span><kbd data-i18n="key.ctrl">Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd> <span data-i18n="hk.quickbar">Quick-Bar</span></span>
           <span class="sep">·</span>
-          <span><kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> Snip</span>
+          <span><kbd data-i18n="key.ctrl">Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> <span data-i18n="hk.snip">Snip</span></span>
           <span class="sep">·</span>
-          <span><kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> Sprache live</span>
+          <span><kbd data-i18n="key.ctrl">Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> <span data-i18n="hk.voice">Live Voice</span></span>
           <span class="sep">·</span>
-          <span><kbd>Win</kbd>+<kbd>Alt</kbd> Diktat</span>
+          <span><kbd>Win</kbd>+<kbd>Alt</kbd> <span data-i18n="hk.dictate">Dictation</span></span>
         </div>
       </div>
     </header>
@@ -51,25 +52,25 @@
           <div class="confirm-top">
             <div class="confirm-icon" aria-hidden="true">!</div>
             <div class="confirm-copy">
-              <h2>Bestätigung nötig</h2>
-              <p class="muted">Wingsuit wartet auf deine Freigabe (auch direkt auf dem Bildschirm über dem Ziel bestätigtbar). Ohne Antwort wird nach 60&nbsp;s abgelehnt.</p>
+              <h2 data-i18n="confirm.title">Confirmation required</h2>
+              <p class="muted" data-i18n="confirm.desc">Wingsuit is waiting for your approval (also confirmable directly on screen above the target). Automatically denied after 60 s without a response.</p>
             </div>
           </div>
           <pre id="confirmPrompt" class="confirm-prompt"></pre>
           <div class="confirm-actions">
-            <button id="btnConfirmDeny" class="btn danger" type="button">Ablehnen</button>
-            <button id="btnConfirmAllow" class="btn allow" type="button">Erlauben</button>
+            <button id="btnConfirmDeny" class="btn danger" type="button" data-i18n="confirm.deny">Deny</button>
+            <button id="btnConfirmAllow" class="btn allow" type="button" data-i18n="confirm.allow">Allow</button>
           </div>
         </div>
 
         <section id="answerCard" class="card answer-card" aria-live="polite" hidden>
           <div class="card-head">
-            <h2>Antwort von Wingsuit</h2>
+            <h2 data-i18n="answer.title">Answer from Wingsuit</h2>
             <div class="buttons">
-              <button id="btnSpeakAnswer" class="btn small ghost" type="button" title="Antwort vorlesen">Vorlesen</button>
-              <button id="btnMuteAnswer" class="btn small ghost" type="button" title="Sprachausgabe stoppen">Stumm</button>
-              <button id="btnCopyAnswer" class="btn small ghost" type="button">Kopieren</button>
-              <button id="btnCloseAnswer" class="btn small ghost" type="button" aria-label="Antwort schließen">✕</button>
+              <button id="btnSpeakAnswer" class="btn small ghost" type="button" data-i18n="answer.speak" data-i18n-title="answer.speakTitle" title="Read answer aloud">Speak</button>
+              <button id="btnMuteAnswer" class="btn small ghost" type="button" data-i18n="answer.mute" data-i18n-title="answer.muteTitle" title="Stop speech output">Mute</button>
+              <button id="btnCopyAnswer" class="btn small ghost" type="button" data-i18n="answer.copy">Copy</button>
+              <button id="btnCloseAnswer" class="btn small ghost" type="button" data-i18n-aria-label="answer.closeLabel" aria-label="Close answer">✕</button>
             </div>
           </div>
           <div id="answerBody" class="answer-body"></div>
@@ -77,39 +78,31 @@
 
         <section class="card composer" aria-labelledby="composerTitle">
           <div class="card-head">
-            <h2 id="composerTitle">Auftrag</h2>
-            <span class="sub"><kbd>Enter</kbd> = Live · <kbd>Strg</kbd>+<kbd>Enter</kbd> = Guide (Zeichnen) · <kbd>Shift</kbd>+<kbd>Enter</kbd> = Umbruch</span>
+            <h2 id="composerTitle" data-i18n="composer.title">Task</h2>
+            <span class="sub"><kbd>Enter</kbd> = Live · <kbd data-i18n="key.ctrl">Ctrl</kbd>+<kbd>Enter</kbd> = <span data-i18n="composer.guideHint">Guide (Draw)</span> · <kbd>Shift</kbd>+<kbd>Enter</kbd> = <span data-i18n="composer.newline">New line</span></span>
           </div>
-          <label for="taskInput" class="visually-hidden">Auftrag für Wingsuit</label>
-          <textarea id="taskInput" rows="3" placeholder="Was soll Wingsuit tun? z. B. „Öffne Downloads“, „Scroll runter“, „Erkläre mir was ich auf dem Bildschirm sehe“ – oder per Stimme via /api/dictate." spellcheck="false"></textarea>
+          <label for="taskInput" class="visually-hidden" data-i18n="composer.label">Task for Wingsuit</label>
+          <textarea id="taskInput" rows="3" data-i18n-placeholder="composer.placeholder" placeholder='What should Wingsuit do? e.g. "Open Downloads", "Scroll down", "Explain what is on my screen" — or use voice via /api/dictate.' spellcheck="false"></textarea>
           <div class="quick-chips" id="quickChips">
-            <button class="chip" type="button" data-text="Öffne Downloads" data-mode="live">Öffne Downloads ⚡</button>
-            <button class="chip" type="button" data-text="Scroll runter" data-mode="live">Scroll runter ⚡</button>
-            <button class="chip" type="button" data-text="Öffne Notepad und schreibe Hallo Welt" data-mode="live">Notepad-Kette ⚡</button>
-            <button class="chip chip-guide" type="button" data-text="Erkläre mir kurz, was auf meinem Bildschirm offen ist und zeige mit Pfeilen darauf" data-mode="guide">Bildschirm erklären (Guide)</button>
+            <button class="chip" type="button" data-chip="downloads" data-text="Open Downloads" data-mode="live" data-i18n="chip.downloads">Open Downloads ⚡</button>
+            <button class="chip" type="button" data-chip="scroll" data-text="Scroll down" data-mode="live" data-i18n="chip.scroll">Scroll down ⚡</button>
+            <button class="chip" type="button" data-chip="notepad" data-text="Open Notepad and write Hello World" data-mode="live" data-i18n="chip.notepad">Notepad Chain ⚡</button>
+            <button class="chip chip-guide" type="button" data-chip="explain" data-text="Briefly explain what is open on my screen and point at it with arrows" data-mode="guide" data-i18n="chip.explain">Explain Screen (Guide)</button>
           </div>
           <div class="composer-actions">
-            <div class="mode-note" id="modeNote" aria-live="polite">Bereit.</div>
+            <div class="mode-note" id="modeNote" aria-live="polite" data-i18n="mode.ready">Ready.</div>
             <div class="buttons">
-              <button id="btnSnip" class="btn small ghost" type="button" title="Bildschirmbereich markieren und direkt fragen (Strg+Alt+S)">
-                Bereich wählen
-              </button>
-              <button id="btnClearDraw" class="btn small ghost" type="button" title="Alle Guide-Zeichnungen auf dem Desktop ausblenden">
-                Zeichnungen ✕
-              </button>
-              <button id="btnDry" class="btn ghost" type="button" title="Nur planen, nichts anklicken oder tippen">
-                Dry-Run
-              </button>
-              <button id="btnGuide" class="btn guide" type="button" title="Nur erklären, zeigen und auf dem Bildschirm zeichnen – klickt nichts (Strg+Enter)">
-                Guide
-              </button>
-              <button id="btnLive" class="btn primary" type="button" title="Echte Maus- und Tastatureingaben senden (Enter)">
+              <button id="btnSnip" class="btn small ghost" type="button" data-i18n="btn.snip" data-i18n-title="btn.snipTitle" title="Select a screen region and ask directly (Ctrl+Alt+S)">Select Region</button>
+              <button id="btnClearDraw" class="btn small ghost" type="button" data-i18n="btn.clearDraw" data-i18n-title="btn.clearDrawTitle" title="Hide all Guide drawings on the desktop">Drawings ✕</button>
+              <button id="btnDry" class="btn ghost" type="button" data-i18n="btn.dry" data-i18n-title="btn.dryTitle" title="Plan only, do not click or type">Dry-Run</button>
+              <button id="btnGuide" class="btn guide" type="button" data-i18n="btn.guide" data-i18n-title="btn.guideTitle" title="Explain, point, and draw on screen only — never clicks (Ctrl+Enter)">Guide</button>
+              <button id="btnLive" class="btn primary" type="button" data-i18n-title="btn.liveTitle" title="Send real mouse and keyboard input (Enter)">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                Live starten
+                <span data-i18n="btn.live">Run Live</span>
               </button>
-              <button id="btnStop" class="btn danger" type="button" disabled title="Bricht den laufenden Auftrag ab">
+              <button id="btnStop" class="btn danger" type="button" disabled data-i18n-title="btn.stopTitle" title="Abort the running task">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
-                Stopp
+                <span data-i18n="btn.stop">Stop</span>
               </button>
             </div>
           </div>
@@ -118,17 +111,17 @@
         <section class="card activity" aria-labelledby="activityTitle">
           <div class="card-head activity-head">
             <div class="activity-title">
-              <h2 id="activityTitle">Aktivität</h2>
+              <h2 id="activityTitle" data-i18n="activity.title">Activity</h2>
               <span id="taskMeta" class="sub"></span>
             </div>
             <div class="activity-tools">
-              <div class="filter-pills" id="eventFilters" role="group" aria-label="Ereignisse filtern">
-                <button class="fpill active" type="button" data-filter="all">Alle</button>
-                <button class="fpill" type="button" data-filter="actions">Befehle</button>
-                <button class="fpill" type="button" data-filter="draw">Zeichnungen</button>
-                <button class="fpill" type="button" data-filter="errors">Fehler</button>
+              <div class="filter-pills" id="eventFilters" role="group" data-i18n-aria-label="activity.filterLabel" aria-label="Filter events">
+                <button class="fpill active" type="button" data-filter="all" data-i18n="filter.all">All</button>
+                <button class="fpill" type="button" data-filter="actions" data-i18n="filter.actions">Actions</button>
+                <button class="fpill" type="button" data-filter="draw" data-i18n="filter.draw">Drawings</button>
+                <button class="fpill" type="button" data-filter="errors" data-i18n="filter.errors">Errors</button>
               </div>
-              <label class="filter" for="autoScroll"><input type="checkbox" id="autoScroll" checked> Auto-Scroll</label>
+              <label class="filter" for="autoScroll"><input type="checkbox" id="autoScroll" checked> <span data-i18n="activity.autoscroll">Auto-Scroll</span></label>
             </div>
           </div>
           <div id="eventList" class="events">
@@ -141,84 +134,84 @@
                   <path d="M52 30l0 30 7-7 5 12 5-2-5-12 10 0z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5" stroke-linejoin="round"/>
                 </svg>
               </div>
-              <h3>Bereit im Turbo-Modus</h3>
-              <p>Drücke überall <kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd> für die schwebende Quick-Bar, <kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> für Sprachbefehle, oder tippe hier. Sofortbefehle wie „Scroll runter“ oder „Öffne Downloads“ laufen in &lt; 5 ms ohne KI-Wartezeit.</p>
+              <h3 data-i18n="empty.title">Ready in Turbo Mode</h3>
+              <p><span data-i18n="empty.body1">Press</span> <kbd data-i18n="key.ctrl">Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd> <span data-i18n="empty.body2">anywhere for the floating Quick-Bar,</span> <kbd data-i18n="key.ctrl">Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> <span data-i18n="empty.body3">for voice commands, or type here. Instant macros like "Scroll down" or "Open Downloads" run in &lt; 5 ms without waiting for AI.</span></p>
             </div>
           </div>
         </section>
       </main>
 
-      <aside class="side-col" aria-label="Steuerung und Verlauf">
+      <aside class="side-col" data-i18n-aria-label="side.ariaLabel" aria-label="Controls and History">
         <section class="card side-card">
           <div class="card-head">
-            <h3>Modell-Auswahl</h3>
-            <button id="btnRefreshModels" class="btn small ghost" type="button" title="Lokale Ollama-Modelle neu einlesen">↻</button>
+            <h3 data-i18n="model.title">Model Selection</h3>
+            <button id="btnRefreshModels" class="btn small ghost" type="button" data-i18n-title="model.refreshTitle" title="Refresh local Ollama models">↻</button>
           </div>
-          <label for="modelSelect" class="muted small">Aktiver Vision-Planner (Endpoint / Ollama / Config):</label>
+          <label for="modelSelect" class="muted small" data-i18n="model.label">Active Vision Planner (Endpoint / Ollama / Config):</label>
           <select id="modelSelect" class="select-input"></select>
           <p id="modelHint" class="muted tiny"></p>
         </section>
 
         <section class="card side-card controls-card">
-          <div class="card-head"><h3>Skydive &amp; Tempo</h3></div>
+          <div class="card-head"><h3 data-i18n="ctrl.title">Skydive &amp; Speed</h3></div>
           <div class="control-list">
             <div class="control-row">
-              <label for="confirmOptInToggle"><span>Permission-Abfrage (Opt-in)</span><small>Aus = Fully Auto (Standard) · Esc×2 stoppt sofort</small></label>
+              <label for="confirmOptInToggle"><span data-i18n="ctrl.permTitle">Permission Prompt (Opt-in)</span><small data-i18n="ctrl.permSub">Off = Fully Auto (Default) · Esc×2 stops immediately</small></label>
               <label class="switch"><input type="checkbox" id="confirmOptInToggle"><span class="slider"></span></label>
             </div>
             <div class="control-row">
-              <label for="overlayToggle"><span>Agent-Cursor &amp; HUD</span><small>Overlay, Zeichnungen, Confirm-Toast</small></label>
+              <label for="overlayToggle"><span data-i18n="ctrl.overlayTitle">Agent Cursor &amp; HUD</span><small data-i18n="ctrl.overlaySub">Overlay, drawings, confirm toast</small></label>
               <label class="switch"><input type="checkbox" id="overlayToggle" checked><span class="slider"></span></label>
             </div>
             <div class="control-row">
-              <label for="fastDeciderToggle"><span>Lokal-Decider (&lt;1 ms)</span><small>Spart 5–20 s pro Aktion</small></label>
+              <label for="fastDeciderToggle"><span data-i18n="ctrl.deciderTitle">Local Decider (&lt;1 ms)</span><small data-i18n="ctrl.deciderSub">Saves 5–20 s per action</small></label>
               <label class="switch"><input type="checkbox" id="fastDeciderToggle" checked><span class="slider"></span></label>
             </div>
             <div class="control-row">
-              <label for="disableThinkingToggle"><span>Thinking aus (Turbo)</span><small>Standard: aus (90–100 % Erfolg) · an spart ~5–6 s Median (~75 %)</small></label>
+              <label for="disableThinkingToggle"><span data-i18n="ctrl.thinkTitle">Thinking Off (Turbo)</span><small data-i18n="ctrl.thinkSub">Default: off (90–100% success) · on saves ~5–6 s median (~75%)</small></label>
               <label class="switch"><input type="checkbox" id="disableThinkingToggle"><span class="slider"></span></label>
             </div>
             <div class="control-row">
-              <label for="uiaToggle"><span>Windows UIA (#N-Klicks)</span><small>Präzise Elemente &amp; Fokus</small></label>
+              <label for="uiaToggle"><span data-i18n="ctrl.uiaTitle">Windows UIA (#N Clicks)</span><small data-i18n="ctrl.uiaSub">Precise UI elements &amp; focus</small></label>
               <label class="switch"><input type="checkbox" id="uiaToggle" checked><span class="slider"></span></label>
             </div>
             <div class="control-row">
-              <label for="ttsToggle"><span>Sprachausgabe (Katja · Windows)</span><small>Natürliche Stimme + Fallback</small></label>
+              <label for="ttsToggle"><span data-i18n="ctrl.ttsTitle">Voice Output (Windows TTS)</span><small data-i18n="ctrl.ttsSub">Natural neural voice + fallback</small></label>
               <label class="switch"><input type="checkbox" id="ttsToggle"><span class="slider"></span></label>
             </div>
             <div class="control-row compact">
-              <label for="langSelect"><span>Sprache</span></label>
+              <label for="langSelect"><span data-i18n="ctrl.lang">Language</span></label>
               <select id="langSelect" class="select-compact">
-                <option value="de">Deutsch</option>
                 <option value="en">English</option>
+                <option value="de">Deutsch</option>
                 <option value="">Auto</option>
               </select>
             </div>
             <div class="control-row compact">
-              <label for="maxTurnsInput"><span>Max. Turns</span></label>
+              <label for="maxTurnsInput"><span data-i18n="ctrl.maxTurns">Max. Turns</span></label>
               <input id="maxTurnsInput" class="num-input" type="number" min="1" max="60" value="30">
             </div>
           </div>
-          <button id="btnClearMemory" class="btn small ghost full" type="button">Session-Speicher leeren</button>
+          <button id="btnClearMemory" class="btn small ghost full" type="button" data-i18n="ctrl.clearMem">Clear Session Memory</button>
         </section>
 
         <section class="card side-card">
-          <div class="card-head"><h3>System &amp; Latenzen</h3><span class="tiny" id="cfgBadge"></span></div>
+          <div class="card-head"><h3 data-i18n="sys.title">System &amp; Latencies</h3><span class="tiny" id="cfgBadge"></span></div>
           <dl class="kv" id="configList"></dl>
-          <button id="btnOpenRuns" class="btn small ghost full" type="button">Log-Ordner öffnen</button>
+          <button id="btnOpenRuns" class="btn small ghost full" type="button" data-i18n="sys.openLogs">Open Log Folder</button>
         </section>
 
         <section class="card side-card history-card">
-          <div class="card-head"><h3>Letzte Aufträge</h3></div>
+          <div class="card-head"><h3 data-i18n="hist.title">Recent Tasks</h3></div>
           <div id="historyList" class="history">
-            <div class="muted small">Noch keine Läufe.</div>
+            <div class="muted small" data-i18n="hist.empty">No runs yet.</div>
           </div>
         </section>
       </aside>
     </div>
 
     <footer>
-      Wingsuit v0.1 · lokal auf 127.0.0.1 · <kbd>Esc</kbd> ×2 stoppt den Agenten · SSE Echtzeit-Stream
+      Wingsuit v0.2 · <span data-i18n="footer.local">local on 127.0.0.1</span> · <kbd>Esc</kbd> <span data-i18n="footer.esc">×2 stops the agent · SSE live stream</span>
     </footer>
   </div>
 

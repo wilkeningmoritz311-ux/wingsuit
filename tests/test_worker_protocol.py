@@ -79,6 +79,7 @@ class WorkerAndConfigTests(unittest.TestCase):
 
     def test_save_and_load_settings_roundtrip(self):
         self.assertTrue(Settings().bypass_permissions)
+        self.assertEqual(Settings().language, "en")
         with tempfile.TemporaryDirectory() as tmp:
             cfg_path = Path(tmp) / "config.toml"
             s = Settings(
@@ -89,7 +90,7 @@ class WorkerAndConfigTests(unittest.TestCase):
                 fast_decider=False,
                 disable_thinking=True,
                 bypass_permissions=False,
-                language="en",
+                language="de",
                 warm_worker=True,
                 quick_bar_hotkey="ctrl+alt+j",
                 snip_hotkey="ctrl+alt+y",
@@ -107,7 +108,7 @@ class WorkerAndConfigTests(unittest.TestCase):
             self.assertFalse(loaded.fast_decider)
             self.assertTrue(loaded.disable_thinking)
             self.assertFalse(loaded.bypass_permissions)
-            self.assertEqual(loaded.language, "en")
+            self.assertEqual(loaded.language, "de")
             self.assertTrue(loaded.tts_enabled)
             self.assertEqual(loaded.quick_bar_hotkey, "ctrl+alt+j")
             self.assertEqual(loaded.snip_hotkey, "ctrl+alt+y")

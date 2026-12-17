@@ -17,7 +17,7 @@ Wingsuit reads settings at startup from [`config.toml`](../config.toml) (and upd
 | `fast_decider` | `bool` | `true` | `true \| false` | Uses the `< 1 ms` local safety heuristic instead of calling a remote VLM decider on every step. |
 | `disable_thinking` | `bool` | `false` | `true \| false` | `false` (**Thinking ON**) gives highest accuracy (`18/20` strict / `20/20` goal); `true` (**Turbo**) skips reasoning tokens (~`5–6 s` faster median latency). |
 | `bypass_permissions` | `bool` | `true` | `true \| false` | `true` = **Fully Auto** (no confirmation popups; `Esc×2` remains active). Set `false` (or enable **Permission-Abfrage (Opt-in)** in Web UI/Tray) to confirm mutating/high-risk actions manually. |
-| `language` | `str` | `"de"` | `"de" \| "en" \| ""` | Language hint for planner prompts and UI labels (`""` = auto). |
+| `language` | `str` | `"en"` | `"en" \| "de" \| ""` | Language hint for planner prompts and Web UI (`""` = auto/English UI). |
 | `warm_worker` | `bool` | `true` | `true \| false` | Keeps persistent background worker active for `0 ms` startup (`false` falls back to `freefall_boot.py`). |
 | `quick_bar_hotkey` | `str` | `"ctrl+alt+k"` | Hotkey or `""` | Global Windows hotkey to toggle the floating Quick-Bar. |
 | `snip_hotkey` | `str` | `"ctrl+alt+s"` | Hotkey or `""` | Global Windows hotkey to trigger Snip & Guide region capture. |

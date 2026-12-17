@@ -19,8 +19,8 @@ fast_decider = true
 disable_thinking = false
 # Fully Auto: alle Sicherheits-Rückfragen & Permissions umgehen (Esc×2 stoppt weiterhin sofort)
 bypass_permissions = true
-# Sprache für Prompt & UI ("de", "en", "")
-language = "de"
+# Language for prompts & UI ("en", "de", "")
+language = "en"
 # Persistenter warmer Worker-Prozess (0 ms Kaltstart, laufender Screenshot-Ring, pooled TLS)
 warm_worker = true
 # Globaler Hotkey für die schwebende Skydive-Quick-Command-Bar ("" = deaktiviert)

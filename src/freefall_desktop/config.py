@@ -48,7 +48,7 @@ class Settings:
     fast_decider: bool = True
     disable_thinking: bool = False
     bypass_permissions: bool = True
-    language: str = "de"
+    language: str = "en"
     warm_worker: bool = True
     quick_bar_hotkey: str = "ctrl+alt+k"
     snip_hotkey: str = "ctrl+alt+s"
@@ -107,7 +107,7 @@ def load_settings(path: Path | None = None) -> Settings:
         settings.bypass_permissions = bool(app["bypass_permissions"])
     if "language" in app:
         lang = str(app["language"] or "").strip().lower()
-        settings.language = lang if lang in {"de", "en", ""} else "de"
+        settings.language = lang if lang in {"de", "en", ""} else "en"
     if "warm_worker" in app:
         settings.warm_worker = bool(app["warm_worker"])
     if "quick_bar_hotkey" in app:
@@ -338,13 +338,13 @@ def prewarm_ollama_model(provider_spec: str, timeout: float = 90.0) -> bool:
 NIM_VISION_PRESETS: tuple[tuple[str, str, str], ...] = (
     (
         "openai-compatible:qwen/qwen4-35b-a3b",
-        "OpenAI-Compat · Qwen4 35B VL (Empfohlen)",
-        "Standard mit Thinking an: 90 % strict / 100 % Zielzustand im Benchmark (Endpoint frei über Base-URL wählbar)",
+        "OpenAI-Compat · Qwen4 35B VL (Recommended)",
+        "Default with Thinking on: 90% strict / 100% goal-state on benchmark (configurable Base URL endpoint)",
     ),
     (
         "openai-compatible:nvidia/nemotron-3.5-super-vl-120b-a12b",
         "OpenAI-Compat · Nemotron 3.5 Super VL 120B",
-        "Starkes 120B-Vision-Modell (z. B. via NIM oder anderen OpenAI-kompatiblen Endpoint)",
+        "Capable 120B vision model (e.g. via NIM or another OpenAI-compatible endpoint)",
     ),
 )
 
@@ -375,7 +375,7 @@ def available_provider_presets(settings: Settings, *, refresh_ollama: bool = Fal
         {
             "spec": "",
             "effective_spec": base_provider,
-            "label": f"Config-Standard · {base_provider.split(':', 1)[-1]}",
+            "label": f"Config default · {base_provider.split(':', 1)[-1]}",
             "kind": "default",
             "vision": True,
             "local": False,
@@ -383,7 +383,7 @@ def available_provider_presets(settings: Settings, *, refresh_ollama: bool = Fal
             "coordinate_space": recommended_coordinate_space(
                 base_provider, str(user_cfg.get("coordinate_space") or "norm1000")
             ),
-            "note": "Wert aus ~/.config/freefall/config.toml verwenden",
+            "note": "Use value from ~/.config/freefall/config.toml",
         }
     )
     ollama_models = discover_ollama_models(force=refresh_ollama)
@@ -392,20 +392,20 @@ def available_provider_presets(settings: Settings, *, refresh_ollama: bool = Fal
             continue
         size_txt = f" · {m['size_gb']} GB" if m.get("size_gb") is not None else ""
         param_txt = f" ({m['params']})" if m.get("params") else ""
-        vision_txt = "Vision" if m["vision"] else "nur Text"
+        vision_txt = "Vision" if m["vision"] else "text only"
         presets.append(
             {
                 "spec": m["spec"],
                 "effective_spec": m["spec"],
-                "label": f"Lokal · {m['name']}{param_txt} · {vision_txt}{size_txt}",
+                "label": f"Local · {m['name']}{param_txt} · {vision_txt}{size_txt}",
                 "kind": "ollama",
                 "vision": bool(m["vision"]),
                 "local": True,
                 "ready": True,
                 "coordinate_space": m["coordinate_space"],
-                "note": "100 % offline auf diesem PC (Ollama)"
+                "note": "100% offline on this PC (Ollama)"
                 if m["vision"]
-                else "Warnung: Modell meldet keine Vision-Fähigkeit",
+                else "Warning: model does not report vision capability",
             }
         )
     return presets
