@@ -1,4 +1,4 @@
-/* Freefall Desktop – Skydive UI (SSE Echtzeit, 0-EUR Modell-Switcher, Guide-Modus) */
+/* Wingsuit – Windows Cockpit (SSE Echtzeit, Pluggable-Model-Switcher, Guide-Modus) */
 (() => {
   "use strict";
 
@@ -234,7 +234,7 @@
       if (!wasConfirmVisible) playConfirmChime();
     }
     wasConfirmVisible = visible;
-    const title = visible ? "⚠ Bestätigung nötig · Freefall Desktop" : "Freefall Desktop";
+    const title = visible ? "⚠ Bestätigung nötig · Wingsuit" : "Wingsuit";
     if (document.title !== title) document.title = title;
   }
 

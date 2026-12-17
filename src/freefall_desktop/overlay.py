@@ -917,7 +917,7 @@ class Overlay:
         ).pack(side="left", padx=(0, 5))
         tk.Label(
             a_top,
-            text="Freefall Guide",
+            text="Wingsuit Guide",
             font=self.font_bold,
             fg="#e0f2fe",
             bg=BG_CARD,
@@ -1096,7 +1096,7 @@ class Overlay:
         ).pack(side="left", padx=(0, 5))
         tk.Label(
             q_top,
-            text="Freefall",
+            text="Wingsuit",
             font=self.font_bold,
             fg="#e0f2fe",
             bg=BG_CARD,

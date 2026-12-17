@@ -114,7 +114,7 @@ def _overlay_watchdog(
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Freefall Desktop – Windows UI fuer freefall")
+    parser = argparse.ArgumentParser(description="Wingsuit – Windows UI & Runtime fuer freefall")
     parser.add_argument("--config", help="Pfad zu einer config.toml")
     parser.add_argument("--port", type=int, help="HTTP-Port (Default aus config.toml)")
     parser.add_argument("--no-browser", action="store_true", help="Browser nicht automatisch oeffnen")
@@ -150,7 +150,7 @@ def main(argv: list[str] | None = None) -> int:
     except OSError as exc:
         code = getattr(exc, "winerror", None) or exc.errno
         if code in {48, 98, 10048}:
-            print(f"Freefall Desktop laeuft anscheinend bereits: {url}")
+            print(f"Wingsuit laeuft anscheinend bereits: {url}")
             if settings.auto_open_browser:
                 open_ui_window(url, app_window=settings.app_window)
             overlay_client.close()
@@ -212,7 +212,7 @@ def main(argv: list[str] | None = None) -> int:
 
     pub = public_config(settings)
     print("=" * 62)
-    print("  Freefall Desktop (Skydive-Modus)")
+    print("  Wingsuit (Windows Cockpit for Freefall)")
     print("=" * 62)
     print(f"  UI:        {url} ({'App-Fenster' if settings.app_window else 'Browser-Tab'})")
     print(f"  Freefall:  {pub['freefall_exe']}")

@@ -315,16 +315,16 @@ class FreefallRunner:
                 running = st in {"starting", "running"}
                 if running and confirm:
                     t_state = "confirm"
-                    tip = "Freefall Desktop · Bestätigung nötig"
+                    tip = "Wingsuit · Bestätigung nötig"
                 elif running:
                     t_state = "guide" if mode == "guide" else "dry-run" if mode == "dry-run" else "live"
-                    tip = f"Freefall Desktop · {mode.upper()}"
+                    tip = f"Wingsuit · {mode.upper()}"
                 elif st == "stopping":
                     t_state = "stopping"
-                    tip = "Freefall Desktop · Stoppt …"
+                    tip = "Wingsuit · Stoppt …"
                 else:
                     t_state = "idle"
-                    tip = "Freefall Desktop · Bereit"
+                    tip = "Wingsuit · Bereit"
                 cfg = snap.get("config") or {}
                 listener(
                     t_state,

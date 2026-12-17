@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Freefall Desktop</title>
+  <title>Wingsuit · Windows Cockpit for Freefall</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M18 12l0 34 8-8 6 14 6-3-6-14 11 0z' fill='%2338bdf8' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/static/style.css">
 </head>
@@ -20,8 +20,8 @@
           </svg>
         </div>
         <div>
-          <h1>Freefall <span>Desktop</span></h1>
-          <p class="tagline">Dein Skydive-Agent für Windows · OpenAI-Compat &amp; Ollama · Sofortbefehle · Guide-Overlay</p>
+          <h1>Wingsuit <span>for Freefall</span></h1>
+          <p class="tagline">Schneller Windows-Agent · OpenAI-Compat &amp; Ollama · Sofortbefehle · Guide-Overlay</p>
         </div>
       </div>
       <div class="top-right">
@@ -52,7 +52,7 @@
             <div class="confirm-icon" aria-hidden="true">!</div>
             <div class="confirm-copy">
               <h2>Bestätigung nötig</h2>
-              <p class="muted">Freefall wartet auf deine Freigabe (auch direkt auf dem Bildschirm über dem Ziel bestätigtbar). Ohne Antwort wird nach 60&nbsp;s abgelehnt.</p>
+              <p class="muted">Wingsuit wartet auf deine Freigabe (auch direkt auf dem Bildschirm über dem Ziel bestätigtbar). Ohne Antwort wird nach 60&nbsp;s abgelehnt.</p>
             </div>
           </div>
           <pre id="confirmPrompt" class="confirm-prompt"></pre>
@@ -64,7 +64,7 @@
 
         <section id="answerCard" class="card answer-card" aria-live="polite" hidden>
           <div class="card-head">
-            <h2>Antwort von Freefall</h2>
+            <h2>Antwort von Wingsuit</h2>
             <div class="buttons">
               <button id="btnSpeakAnswer" class="btn small ghost" type="button" title="Antwort vorlesen">Vorlesen</button>
               <button id="btnMuteAnswer" class="btn small ghost" type="button" title="Sprachausgabe stoppen">Stumm</button>
@@ -80,8 +80,8 @@
             <h2 id="composerTitle">Auftrag</h2>
             <span class="sub"><kbd>Enter</kbd> = Live · <kbd>Strg</kbd>+<kbd>Enter</kbd> = Guide (Zeichnen) · <kbd>Shift</kbd>+<kbd>Enter</kbd> = Umbruch</span>
           </div>
-          <label for="taskInput" class="visually-hidden">Auftrag für Freefall</label>
-          <textarea id="taskInput" rows="3" placeholder="Was soll Freefall tun? z. B. „Öffne Downloads“, „Scroll runter“, „Erkläre mir was ich auf dem Bildschirm sehe“ – oder per Sprache mit Strg+Alt+Space." spellcheck="false"></textarea>
+          <label for="taskInput" class="visually-hidden">Auftrag für Wingsuit</label>
+          <textarea id="taskInput" rows="3" placeholder="Was soll Wingsuit tun? z. B. „Öffne Downloads“, „Scroll runter“, „Erkläre mir was ich auf dem Bildschirm sehe“ – oder per Stimme via /api/dictate." spellcheck="false"></textarea>
           <div class="quick-chips" id="quickChips">
             <button class="chip" type="button" data-text="Öffne Downloads" data-mode="live">Öffne Downloads ⚡</button>
             <button class="chip" type="button" data-text="Scroll runter" data-mode="live">Scroll runter ⚡</button>
@@ -218,7 +218,7 @@
     </div>
 
     <footer>
-      Freefall Desktop v0.2 · lokal auf 127.0.0.1 · <kbd>Esc</kbd> ×2 stoppt den Agenten · SSE Echtzeit-Stream
+      Wingsuit v0.1 · lokal auf 127.0.0.1 · <kbd>Esc</kbd> ×2 stoppt den Agenten · SSE Echtzeit-Stream
     </footer>
   </div>
 

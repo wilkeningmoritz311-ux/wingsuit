@@ -296,7 +296,7 @@ class SystemTray:
         }
         self._lock = threading.Lock()
         self._state = "idle"
-        self._tooltip = "Freefall Desktop · Bereit"
+        self._tooltip = "Wingsuit · Bereit"
         self._running = False
         self._overlay_enabled = True
         self._tts_enabled = False
@@ -352,7 +352,7 @@ class SystemTray:
         if not menu:
             return
         try:
-            _u32.AppendMenuW(menu, MF_STRING, _ID_OPEN_UI, "Freefall UI öffnen")
+            _u32.AppendMenuW(menu, MF_STRING, _ID_OPEN_UI, "Wingsuit UI öffnen")
             _u32.AppendMenuW(menu, MF_STRING, _ID_OPEN_QUICK, "Quick-Bar öffnen (Strg+Alt+K)")
             _u32.AppendMenuW(menu, MF_STRING, _ID_START_SNIP, "Bereich markieren (Strg+Alt+S)")
             _u32.AppendMenuW(menu, MF_SEPARATOR, 0, None)
@@ -427,7 +427,7 @@ class SystemTray:
         if not atom:
             self._ready.set()
             return
-        hwnd = _u32.CreateWindowExW(0, cls_name, "Freefall Desktop Tray", 0, 0, 0, 0, 0, None, None, hinst, None)
+        hwnd = _u32.CreateWindowExW(0, cls_name, "Wingsuit Tray", 0, 0, 0, 0, 0, None, None, hinst, None)
         if not hwnd:
             _u32.UnregisterClassW(cls_name, hinst)
             self._ready.set()
@@ -459,7 +459,7 @@ class SystemTray:
     ) -> None:
         with self._lock:
             self._state = state or "idle"
-            self._tooltip = tooltip or "Freefall Desktop"
+            self._tooltip = tooltip or "Wingsuit"
             self._running = bool(running)
             self._overlay_enabled = bool(overlay_enabled)
             self._tts_enabled = bool(tts_enabled)
