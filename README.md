@@ -199,6 +199,15 @@ node --check src\freefall_desktop\static\app.js
 
 ---
 
+## Build Notes & Models Used
+
+In the spirit of transparency, Wingsuit was built with AI-assisted development and benchmarked across multiple vision models:
+
+- **Development / Coding:** Initial baseline laid with **DeepSeek 4.1**; full Windows runtime build, warm worker, Win32 UIA & VK typing, Aero-Glass HUD, security hardening, and 20-case E2E benchmarking built with **Gemini 4 Neon**.
+- **Runtime Vision Models Tested:** `qwen/qwen4-35b-a3b` (reference benchmark), `nvidia/nemotron-3.5-super-vl-120b-a12b`, and local Ollama vision models — any OpenAI-compatible vision endpoint or upstream `freefall` provider can be plugged in.
+
+---
+
 ## Credits & License
 
 - **Wingsuit runtime, Windows UIA, HUD, Web Cockpit & Benchmarks**: **MIT License** ([`LICENSE`](LICENSE)).
