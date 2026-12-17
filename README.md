@@ -10,6 +10,10 @@
 
 > Standalone companion runtime built cleanly around upstream [`walidboulanouar/freefall`](https://github.com/walidboulanouar/freefall) (MIT) — **zero modifications to upstream Freefall required**.
 
+<p align="center">
+  <img src="docs/assets/wingsuit-cockpit.jpg" alt="Wingsuit Web Cockpit" width="960" />
+</p>
+
 ---
 
 ## Documentation Index
