@@ -2,11 +2,11 @@
 
 [![Windows 11](https://img.shields.io/badge/Windows-11-0078D4?logo=windows11&logoColor=white)](https://www.microsoft.com/windows)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Zero-Cost NIM & Ollama](https://img.shields.io/badge/Models-0%24%20NIM%20%7C%20Ollama-00B4AB)](#0--model-setup)
+[![OpenAI-Compatible & Ollama](https://img.shields.io/badge/Providers-OpenAI--Compatible%20%7C%20Ollama-00B4AB)](#model--endpoint-setup)
 [![Zero Extra Pip Deps](https://img.shields.io/badge/Dependencies-Python%20Stdlib%20Only-16a34a)](#requirements--installation)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**A fast, zero-subscription Windows GUI agent runtime, transparent Aero-Glass HUD, and web cockpit built on top of [`walidboulanouar/freefall`](https://github.com/walidboulanouar/freefall) (Skydive-style desktop automation) — featuring a 0 ms warm worker, native Windows UI Automation (`#N` controls), reliable QWERTZ/AltGr VK typing, Snip & Guide (`Ctrl+Alt+S`), and `< 5 ms` local instant commands.**
+**A fast Windows GUI agent runtime, transparent Aero-Glass HUD, and web cockpit built on top of [`walidboulanouar/freefall`](https://github.com/walidboulanouar/freefall) (Skydive-style desktop automation) — featuring a 0 ms warm worker, native Windows UI Automation (`#N` controls), reliable QWERTZ/AltGr VK typing, Snip & Guide (`Ctrl+Alt+S`), and `< 5 ms` local instant commands.**
 
 > Standalone companion runtime built cleanly around upstream [`walidboulanouar/freefall`](https://github.com/walidboulanouar/freefall) (MIT) — **zero modifications to upstream Freefall required**.
 
@@ -17,7 +17,7 @@
 | Document | Contents |
 | --- | --- |
 | [**docs/ARCHITECTURE.md**](docs/ARCHITECTURE.md) | System diagram, module breakdown, HTTP/SSE API, Worker NDJSON & Overlay UDP protocols |
-| [**docs/CONFIGURATION.md**](docs/CONFIGURATION.md) | Full `config.toml` reference, NVIDIA NIM / Ollama model switching, hotkeys & env vars |
+| [**docs/CONFIGURATION.md**](docs/CONFIGURATION.md) | Full `config.toml` reference, OpenAI-compatible endpoints & Ollama switching, hotkeys & env vars |
 | [**docs/BENCHMARKS.md**](docs/BENCHMARKS.md) | 20-case Windows E2E & Guide benchmark methodology, scores (`18/20` strict / `20/20` goal), latencies |
 | [**docs/FLOW_INTEGRATION.md**](docs/FLOW_INTEGRATION.md) | Optional hands-free voice dictation integration via `flow-voice` (`Ctrl+Alt+Space`) |
 | [**SECURITY.md**](SECURITY.md) | Localhost hardening (DNS-rebinding & CSRF guards), secret handling, permissions & kill-switch |
@@ -39,7 +39,7 @@ Upstream [`freefall`](https://github.com/walidboulanouar/freefall) is optimized 
 - **Snip & Guide (`Ctrl+Alt+S`) & Quick-Bar (`Ctrl+Alt+K`)** — Drag any region on screen for a crisp 1:1 cropped Guide explanation with arrows/boxes drawn back onto screen coordinates — without sending any clicks.
 - **`< 5 ms` Local Instant Commands (`instant_de.py`)** — Scroll, window snap (`Win+Left/Right/Up`), media controls, safe app/URL launch, quick web search, and 2-step `Open Notepad and type ...` bypass the VLM completely.
 - **Fully Auto Mode + Opt-in Permissions & Kill-Switch** — Defaults to uninterrupted execution (`bypass_permissions = true`) with an instant **Opt-in Permission Prompt** toggle in the Web UI & System Tray, plus hardware **`Esc × 2`** (`KillSwitch`) aborting live tasks and releasing held modifiers immediately.
-- **Zero-Cost Model Switcher** — Switch live between NVIDIA NIM free-tier models (**Qwen4 35B VL** default, **Nemotron 3.5 Super VL 120B**) and **100 % offline Ollama** vision models, paired with the `< 1 ms` local safety decider (`fast_decider = true`).
+- **Pluggable Model & Endpoint Switcher** — Works with **any OpenAI-compatible vision API endpoint** (`FREEFALL_OPENAI_COMPATIBLE_BASE_URL` + `OPENAI_COMPATIBLE_API_KEY`, e.g. OpenRouter, vLLM, LM Studio, self-hosted gateways, or NVIDIA NIM), **local Ollama** models, or any provider configured in upstream `freefall` (OpenAI, Anthropic, Gemini, etc.) — paired with the `< 1 ms` local safety decider (`fast_decider = true`).
 - **System Tray & OneCore TTS (`tray.py`, `win_tts.py`)** — Frameless Edge/Chrome `--app=` cockpit, tray status badge (`start_tray.vbs` without console window), and native **Microsoft Katja** speech output.
 
 ---
@@ -56,7 +56,7 @@ flowchart LR
     RUN -->|UDP localhost| OV["Aero-Glass Overlay<br/>Cursor, HUD, Snip, Quick-Bar"]
     WORK -->|Capture + Win32| MSS["FastMSS + UIA COM + VK Input"]
     WORK -->|Freefall Brain| UP["Upstream freefall (untouched)"]
-    UP -->|0$ API / Local| LLM["NVIDIA NIM / Ollama Vision"]
+    UP -->|Vision API / Local| LLM["Any OpenAI-Compatible API / Ollama"]
 ```
 
 For API schemas, worker/overlay message formats, and fallback behavior, see [**docs/ARCHITECTURE.md**](docs/ARCHITECTURE.md).
@@ -65,12 +65,12 @@ For API schemas, worker/overlay message formats, and fallback behavior, see [**d
 
 ## Benchmark Results (`scripts/e2e_20_benchmark.py`)
 
-Tested against 20 deterministic multi-step Windows live & guide tasks (UWP Calculator math, Notepad file creation / save-as / search-and-replace, cross-app clipboard transfers, local HTML form/wizard automation, Settings, Explorer, Paint, window snapping, and read-only Guide annotations):
+Tested against 20 deterministic multi-step Windows live & guide tasks (using `qwen/qwen4-35b-a3b` via an optional NVIDIA NIM OpenAI-compatible endpoint as the reference benchmark; any vision-capable endpoint or model can be used):
 
-| Mode | Model | Strict PASS | Target State Achieved | Median Latency | Trade-off |
+| Mode | Reference Model / Endpoint | Strict PASS | Target State Achieved | Median Latency | Trade-off |
 | --- | --- | --- | --- | --- | --- |
-| **Thinking ON (Default)** | `qwen/qwen4-35b-a3b` (NIM) | **18 / 20 (90%)** | **20 / 20 (100%)** | **20.7 s** | Higher reasoning accuracy on nested Windows dialogs |
-| **Thinking OFF (Turbo)** | `qwen/qwen4-35b-a3b` (NIM) | **15 / 20 (75%)** | — | **14.6 s** | ~5–6 s faster median; toggleable live in Web UI |
+| **Thinking ON (Default)** | `qwen/qwen4-35b-a3b` (`openai-compatible`) | **18 / 20 (90%)** | **20 / 20 (100%)** | **20.7 s** | Higher reasoning accuracy on nested Windows dialogs |
+| **Thinking OFF (Turbo)** | `qwen/qwen4-35b-a3b` (`openai-compatible`) | **15 / 20 (75%)** | — | **14.6 s** | ~5–6 s faster median; toggleable live in Web UI |
 
 Representative 4-category smoke check verified across Calculator (`11.6 s`, 3 turns), Notepad Save-As (`87.7 s`, 24 turns), HTML Web Form (`33.3 s`, 8 turns), and Guide Overlay (`3.0 s`, 1 turn): **4 / 4 PASS (100 %)**.
 
@@ -107,26 +107,30 @@ python -m venv .venv
 
 ---
 
-## 0 $ Model Setup
+## Model & Endpoint Setup
 
-### Option A: NVIDIA NIM (Free Tier — Default)
+Wingsuit is backend-agnostic: plug in **any OpenAI-compatible vision API endpoint**, run models locally via **Ollama**, or inherit any native provider configured in upstream `freefall`.
 
-1. Generate a free API key at [build.nvidia.com](https://build.nvidia.com/).
-2. Store it in your Windows User Environment (never commit keys to `config.toml` or Git):
+### Option A: Any OpenAI-Compatible Endpoint (Default Example: NVIDIA NIM)
+
+1. Point `freefall` to any OpenAI-compatible endpoint and key in your Windows User Environment (optional — our reference benchmarks used NVIDIA NIM as one example; OpenRouter, vLLM, LM Studio, or any custom proxy work identically):
    ```powershell
-   [Environment]::SetEnvironmentVariable("OPENAI_COMPATIBLE_API_KEY", "<your-nim-key>", "User")
+   [Environment]::SetEnvironmentVariable("FREEFALL_OPENAI_COMPATIBLE_BASE_URL", "https://integrate.api.nvidia.com/v1", "User")
+   [Environment]::SetEnvironmentVariable("OPENAI_COMPATIBLE_API_KEY", "<your-api-key>", "User")
    ```
-3. Restart your terminal/app. Default preset in `config.toml`:
-   - `provider_override = "openai-compatible:qwen/qwen4-35b-a3b"`
-   - Also switchable live in the UI dropdown to `openai-compatible:nvidia/nemotron-3.5-super-vl-120b-a12b`.
+2. Restart your terminal/app. Select or override the model string in `config.toml` or the Web UI dropdown (e.g. `openai-compatible:qwen/qwen4-35b-a3b` or any vision model ID supported by your endpoint).
 
-### Option B: 100 % Offline Local Models via Ollama
+### Option B: Local Models via Ollama
 
 1. Install [Ollama](https://ollama.com/) and pull a vision-capable model, e.g.:
    ```powershell
    ollama pull qwen3-vl:8b
    ```
-2. Open Wingsuit's Web UI and click **↻** next to **0 € Modell-Auswahl** — Ollama models are auto-discovered over loopback with matching coordinate-space selection (`norm1000` vs. `pixels`) and VRAM pre-warming.
+2. Open Wingsuit's Web UI and click **↻** next to **Modell-Auswahl** — local Ollama models are auto-discovered over loopback with matching coordinate-space selection (`norm1000` vs. `pixels`) and VRAM pre-warming.
+
+### Option C: Any Upstream `freefall` Provider
+
+Leave `provider_override = ""` (or pick **Config-Standard** in the Web UI) to use whatever provider (`openai:`, `anthropic:`, `gemini:`, etc.) is configured in `~/.config/freefall/config.toml`.
 
 ---
 
@@ -189,7 +193,7 @@ node --check src\freefall_desktop\static\app.js
 ## Troubleshooting
 
 - **`Worker startet …` stays yellow / `freefall.exe nicht gefunden`**: Verify `../freefall/.venv/Scripts/python.exe` exists or set `dir` / `exe` explicitly in `config.toml`.
-- **`NIM-Key: fehlt` in Web UI**: Restart the app (`stop.bat` then `start_tray.vbs`) after setting `OPENAI_COMPATIBLE_API_KEY` in `HKCU\Environment`, or switch to a local Ollama model in the dropdown.
+- **`API-Key: fehlt` in Web UI**: Restart the app (`stop.bat` then `start_tray.vbs`) after setting `OPENAI_COMPATIBLE_API_KEY` (and optional `FREEFALL_OPENAI_COMPATIBLE_BASE_URL`) in `HKCU\Environment`, or switch to a local Ollama model in the dropdown.
 - **Wrong keyboard symbols or dropped digits (`+`, `=`, `@`)**: Keep `uia_enabled = true`; verify Windows input language layout is loaded (Wingsuit handles German QWERTZ, AltGr, and dead keys automatically via `VkKeyScanExW`).
 - **Stuck background worker or lingering overlay**: Run `stop.bat` (or `stop.ps1`), which cleanly stops the controller, releases child processes, and waits for overlay parent-PID exit.
 

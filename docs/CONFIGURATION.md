@@ -13,7 +13,7 @@ Wingsuit reads settings at startup from [`config.toml`](../config.toml) (and upd
 | `max_turns` | `int` | `30` | `1..60` | Maximum vision-planner turns per task (`max_seconds` scales automatically with `max(cfg.max_seconds, max_turns * 12)`). |
 | `auto_open_browser` | `bool` | `true` | `true \| false` | Opens the Web UI automatically on startup. |
 | `overlay_enabled` | `bool` | `true` | `true \| false` | Enables the transparent agent cursor, HUD & popups. |
-| `provider_override` | `str` | `"openai-compatible:qwen/qwen4-35b-a3b"` | Model spec or `""` | Overrides upstream `~/.config/freefall/config.toml`. Common values: `openai-compatible:qwen/qwen4-35b-a3b`, `openai-compatible:nvidia/nemotron-3.5-super-vl-120b-a12b`, or `ollama:<model>`. |
+| `provider_override` | `str` | `"openai-compatible:qwen/qwen4-35b-a3b"` | Model spec or `""` | Overrides `~/.config/freefall/config.toml` for this cockpit. Supports any `openai-compatible:<model>`, `ollama:<model>`, or upstream provider spec (`""` inherits upstream default). |
 | `fast_decider` | `bool` | `true` | `true \| false` | Uses the `< 1 ms` local safety heuristic instead of calling a remote VLM decider on every step. |
 | `disable_thinking` | `bool` | `false` | `true \| false` | `false` (**Thinking ON**) gives highest accuracy (`18/20` strict / `20/20` goal); `true` (**Turbo**) skips reasoning tokens (~`5–6 s` faster median latency). |
 | `bypass_permissions` | `bool` | `true` | `true \| false` | `true` = **Fully Auto** (no confirmation popups; `Esc×2` remains active). Set `false` (or enable **Permission-Abfrage (Opt-in)** in Web UI/Tray) to confirm mutating/high-risk actions manually. |
@@ -47,7 +47,7 @@ Wingsuit reads settings at startup from [`config.toml`](../config.toml) (and upd
 
 | Variable | Where Stored | Purpose |
 | --- | --- | --- |
-| `OPENAI_COMPATIBLE_API_KEY` | Windows User Env (`HKCU\Environment`) | NVIDIA NIM API key (loaded automatically for child worker; never logged or sent to Web UI). |
-| `FREEFALL_OPENAI_COMPATIBLE_BASE_URL` | Optional User Env | Custom OpenAI-compatible API endpoint override (defaults to NVIDIA NIM via upstream config). |
+| `OPENAI_COMPATIBLE_API_KEY` | Windows User Env (`HKCU\Environment`) | API key for any configured `openai-compatible:` endpoint (loaded for child worker only; never logged or sent to Web UI). |
+| `FREEFALL_OPENAI_COMPATIBLE_BASE_URL` | User Env | Base URL for any OpenAI-compatible API endpoint (e.g. OpenRouter, vLLM, LM Studio, self-hosted gateway, or NVIDIA NIM `https://integrate.api.nvidia.com/v1`). |
 | `FREEFALL_OLLAMA_BASE_URL` | Optional User Env | Custom Ollama server URL (default: `http://127.0.0.1:11434`). |
 | `FREEFALL_OVERLAY_CAPTURE_VISIBLE` | Optional (`"1"`) | Disables `WDA_EXCLUDEFROMCAPTURE` for overlay screenshot testing only. |

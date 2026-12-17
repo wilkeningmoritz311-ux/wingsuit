@@ -12,9 +12,9 @@ All multi-step end-to-end benchmarks live in [`scripts/e2e_20_benchmark.py`](../
 
 ## Summary Results (20-Case Full Suite)
 
-Evaluated with `scripts/e2e_20_benchmark.py --all`:
+Evaluated with `scripts/e2e_20_benchmark.py --all` (reference runs recorded against `qwen/qwen4-35b-a3b` via an optional NVIDIA NIM OpenAI-compatible endpoint; the suite works with any configured vision endpoint or model):
 
-| Profile | Strict PASS (`done` + verified state) | Goal State Achieved on OS | Median Turn Duration | Notes |
+| Reference Profile (`openai-compatible`) | Strict PASS (`done` + verified state) | Goal State Achieved on OS | Median Turn Duration | Notes |
 | --- | --- | --- | --- | --- |
 | **`qwen/qwen4-35b-a3b` · Thinking ON** *(Default)* | **18 / 20 (90%)** | **20 / 20 (100%)** | **20.7 s** | `TC07` & `TC08` reached the exact target file state on disk, hitting the timeout waiting for final `done` |
 | **`qwen/qwen4-35b-a3b` · Thinking OFF** *(Turbo)* | **15 / 20 (75%)** | — | **14.6 s** | ~5–6 s faster median; occasional missed steps in multi-modal dialog transitions |

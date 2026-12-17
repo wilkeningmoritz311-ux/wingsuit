@@ -338,19 +338,19 @@ def prewarm_ollama_model(provider_spec: str, timeout: float = 90.0) -> bool:
 NIM_VISION_PRESETS: tuple[tuple[str, str, str], ...] = (
     (
         "openai-compatible:qwen/qwen4-35b-a3b",
-        "NIM · Qwen4 35B VL (Empfohlen · 0 €)",
-        "Standard mit Thinking an: 90 % strict / 100 % Zielzustand (Median ~21 s; Thinking aus spart ~5–6 s)",
+        "OpenAI-Compat · Qwen4 35B VL (Empfohlen)",
+        "Standard mit Thinking an: 90 % strict / 100 % Zielzustand im Benchmark (Endpoint frei über Base-URL wählbar)",
     ),
     (
         "openai-compatible:nvidia/nemotron-3.5-super-vl-120b-a12b",
-        "NIM · Nemotron 3.5 Super VL 120B (0 €)",
-        "Starkes 120B-Vision-Modell (besonders effizient mit Thinking an: ~3–4 Turns)",
+        "OpenAI-Compat · Nemotron 3.5 Super VL 120B",
+        "Starkes 120B-Vision-Modell (z. B. via NIM oder anderen OpenAI-kompatiblen Endpoint)",
     ),
 )
 
 
 def available_provider_presets(settings: Settings, *, refresh_ollama: bool = False) -> list[dict]:
-    """Liefert 0-Euro-Modelle fuer die UI-Auswahl (NIM + lokale Ollama-Modelle)."""
+    """Liefert Vision-Modell-Presets fuer die UI-Auswahl (OpenAI-kompatibler Endpoint + lokales Ollama)."""
     user_cfg = read_freefall_config()
     base_provider = str(user_cfg.get("provider") or NIM_VISION_PRESETS[0][0])
     nim_ready = bool(env_value("OPENAI_COMPATIBLE_API_KEY"))
@@ -397,7 +397,7 @@ def available_provider_presets(settings: Settings, *, refresh_ollama: bool = Fal
             {
                 "spec": m["spec"],
                 "effective_spec": m["spec"],
-                "label": f"Lokal · {m['name']}{param_txt} · {vision_txt}{size_txt} (0 €)",
+                "label": f"Lokal · {m['name']}{param_txt} · {vision_txt}{size_txt}",
                 "kind": "ollama",
                 "vision": bool(m["vision"]),
                 "local": True,
