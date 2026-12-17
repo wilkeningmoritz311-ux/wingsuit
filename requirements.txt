@@ -1,0 +1,3 @@
+# Freefall Desktop braucht nur die Python-Standardbibliothek (inkl. tkinter).
+# freefall selbst laeuft in seinem eigenen venv unter ..\freefall\.venv.
+# Keine zusaetzlichen pip-Pakete noetig.

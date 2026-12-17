@@ -1,0 +1,42 @@
+# Freefall Desktop – lokale Konfiguration
+#
+# Pfade mit / oder \\ schreiben. Die Datei wird beim Start automatisch gelesen.
+
+[app]
+host = "127.0.0.1"
+port = 8770
+# Maximale Planner-Turns pro Auftrag (1–60)
+max_turns = 30
+auto_open_browser = true
+overlay_enabled = true
+# Optionaler Provider-Override ("" = Wert aus ~/.config/freefall/config.toml, z. B. "ollama:lfm3-omni:2b")
+provider_override = "openai-compatible:qwen/qwen4-35b-a3b"
+# Lokaler <1ms Decider statt 120B-Modell-Decider (empfohlen für Speed & Genauigkeit)
+fast_decider = true
+# Thinking-Tokens auf NIM/Ollama abschalten:
+# Standard false (Thinking AN): 18/20 strict (20/20 Zielzustand) im 20-Case-Benchmark (Median ~20,7 s).
+# true (Thinking AUS / Turbo): ~40-50 % schneller (~5-6 s Median), aber nur ~75 % (15/20) bei verschachtelten Dialogen.
+disable_thinking = false
+# Fully Auto: alle Sicherheits-Rückfragen & Permissions umgehen (Esc×2 stoppt weiterhin sofort)
+bypass_permissions = true
+# Sprache für Prompt & UI ("de", "en", "")
+language = "de"
+# Persistenter warmer Worker-Prozess (0 ms Kaltstart, laufender Screenshot-Ring, pooled TLS)
+warm_worker = true
+# Globaler Hotkey für die schwebende Skydive-Quick-Command-Bar ("" = deaktiviert)
+quick_bar_hotkey = "ctrl+alt+k"
+# Globaler Hotkey für Snip & Guide (Bereich markieren, "" = deaktiviert)
+snip_hotkey = "ctrl+alt+s"
+# Windows UI Automation (#N-Elemente & Fokus-Erkennung)
+uia_enabled = true
+# Sprachausgabe (Windows OneCore Katja / Browser-Fallback) für `say` / `answer`
+tts_enabled = false
+# Edge/Chrome als eigenes schlankes App-Fenster öffnen
+app_window = true
+# System-Tray-Icon neben der Windows-Uhr anzeigen
+tray_enabled = true
+
+[freefall]
+dir = "../freefall"
+# Optional: eigener Pfad zur freefall.exe. Standard: <dir>/.venv/Scripts/freefall.exe
+# exe = "../freefall/.venv/Scripts/freefall.exe"

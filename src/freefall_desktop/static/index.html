@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freefall Desktop</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M18 12l0 34 8-8 6 14 6-3-6-14 11 0z' fill='%2338bdf8' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="bg-glow bg-glow-a" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-b" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="28" height="28">
+            <path d="M18 12l0 34 8-8 6 14 6-3-6-14 11 0z" fill="#061320" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Freefall <span>Desktop</span></h1>
+          <p class="tagline">Dein Skydive-Agent für Windows · 0 € NIM &amp; Lokal · Sofortbefehle · Guide-Overlay</p>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="pill-row">
+          <div id="workerPill" class="worker-pill starting" title="Status des warmen Hintergrund-Workers">
+            <span class="dot"></span><span id="workerText">Worker startet …</span>
+          </div>
+          <div id="statusPill" class="status-pill idle" aria-live="polite">
+            <span class="dot"></span><span id="statusText">Verbinde …</span>
+          </div>
+        </div>
+        <div class="hotkey-hint">
+          <span><kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd> Quick-Bar</span>
+          <span class="sep">·</span>
+          <span><kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>S</kbd> Snip</span>
+          <span class="sep">·</span>
+          <span><kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> Sprache live</span>
+          <span class="sep">·</span>
+          <span><kbd>Win</kbd>+<kbd>Alt</kbd> Diktat</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <main class="main-col">
+        <div id="confirmPanel" class="card confirm-panel" role="alert" hidden>
+          <div class="confirm-top">
+            <div class="confirm-icon" aria-hidden="true">!</div>
+            <div class="confirm-copy">
+              <h2>Bestätigung nötig</h2>
+              <p class="muted">Freefall wartet auf deine Freigabe (auch direkt auf dem Bildschirm über dem Ziel bestätigtbar). Ohne Antwort wird nach 60&nbsp;s abgelehnt.</p>
+            </div>
+          </div>
+          <pre id="confirmPrompt" class="confirm-prompt"></pre>
+          <div class="confirm-actions">
+            <button id="btnConfirmDeny" class="btn danger" type="button">Ablehnen</button>
+            <button id="btnConfirmAllow" class="btn allow" type="button">Erlauben</button>
+          </div>
+        </div>
+
+        <section id="answerCard" class="card answer-card" aria-live="polite" hidden>
+          <div class="card-head">
+            <h2>Antwort von Freefall</h2>
+            <div class="buttons">
+              <button id="btnSpeakAnswer" class="btn small ghost" type="button" title="Antwort vorlesen">Vorlesen</button>
+              <button id="btnMuteAnswer" class="btn small ghost" type="button" title="Sprachausgabe stoppen">Stumm</button>
+              <button id="btnCopyAnswer" class="btn small ghost" type="button">Kopieren</button>
+              <button id="btnCloseAnswer" class="btn small ghost" type="button" aria-label="Antwort schließen">✕</button>
+            </div>
+          </div>
+          <div id="answerBody" class="answer-body"></div>
+        </section>
+
+        <section class="card composer" aria-labelledby="composerTitle">
+          <div class="card-head">
+            <h2 id="composerTitle">Auftrag</h2>
+            <span class="sub"><kbd>Enter</kbd> = Live · <kbd>Strg</kbd>+<kbd>Enter</kbd> = Guide (Zeichnen) · <kbd>Shift</kbd>+<kbd>Enter</kbd> = Umbruch</span>
+          </div>
+          <label for="taskInput" class="visually-hidden">Auftrag für Freefall</label>
+          <textarea id="taskInput" rows="3" placeholder="Was soll Freefall tun? z. B. „Öffne Downloads“, „Scroll runter“, „Erkläre mir was ich auf dem Bildschirm sehe“ – oder per Sprache mit Strg+Alt+Space." spellcheck="false"></textarea>
+          <div class="quick-chips" id="quickChips">
+            <button class="chip" type="button" data-text="Öffne Downloads" data-mode="live">Öffne Downloads ⚡</button>
+            <button class="chip" type="button" data-text="Scroll runter" data-mode="live">Scroll runter ⚡</button>
+            <button class="chip" type="button" data-text="Öffne Notepad und schreibe Hallo Welt" data-mode="live">Notepad-Kette ⚡</button>
+            <button class="chip chip-guide" type="button" data-text="Erkläre mir kurz, was auf meinem Bildschirm offen ist und zeige mit Pfeilen darauf" data-mode="guide">Bildschirm erklären (Guide)</button>
+          </div>
+          <div class="composer-actions">
+            <div class="mode-note" id="modeNote" aria-live="polite">Bereit.</div>
+            <div class="buttons">
+              <button id="btnSnip" class="btn small ghost" type="button" title="Bildschirmbereich markieren und direkt fragen (Strg+Alt+S)">
+                Bereich wählen
+              </button>
+              <button id="btnClearDraw" class="btn small ghost" type="button" title="Alle Guide-Zeichnungen auf dem Desktop ausblenden">
+                Zeichnungen ✕
+              </button>
+              <button id="btnDry" class="btn ghost" type="button" title="Nur planen, nichts anklicken oder tippen">
+                Dry-Run
+              </button>
+              <button id="btnGuide" class="btn guide" type="button" title="Nur erklären, zeigen und auf dem Bildschirm zeichnen – klickt nichts (Strg+Enter)">
+                Guide
+              </button>
+              <button id="btnLive" class="btn primary" type="button" title="Echte Maus- und Tastatureingaben senden (Enter)">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                Live starten
+              </button>
+              <button id="btnStop" class="btn danger" type="button" disabled title="Bricht den laufenden Auftrag ab">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+                Stopp
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card activity" aria-labelledby="activityTitle">
+          <div class="card-head activity-head">
+            <div class="activity-title">
+              <h2 id="activityTitle">Aktivität</h2>
+              <span id="taskMeta" class="sub"></span>
+            </div>
+            <div class="activity-tools">
+              <div class="filter-pills" id="eventFilters" role="group" aria-label="Ereignisse filtern">
+                <button class="fpill active" type="button" data-filter="all">Alle</button>
+                <button class="fpill" type="button" data-filter="actions">Befehle</button>
+                <button class="fpill" type="button" data-filter="draw">Zeichnungen</button>
+                <button class="fpill" type="button" data-filter="errors">Fehler</button>
+              </div>
+              <label class="filter" for="autoScroll"><input type="checkbox" id="autoScroll" checked> Auto-Scroll</label>
+            </div>
+          </div>
+          <div id="eventList" class="events">
+            <div class="empty" id="emptyState">
+              <div class="empty-art" aria-hidden="true">
+                <svg viewBox="0 0 120 90" width="120" height="90">
+                  <rect x="1" y="1" width="118" height="88" rx="10" fill="none" stroke="rgba(148,163,184,.22)" stroke-dasharray="5 6"/>
+                  <circle cx="60" cy="45" r="24" fill="none" stroke="rgba(56,189,248,.35)" stroke-width="2"/>
+                  <circle cx="60" cy="45" r="36" fill="none" stroke="rgba(56,189,248,.14)" stroke-width="2"/>
+                  <path d="M52 30l0 30 7-7 5 12 5-2-5-12 10 0z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3>Bereit im Turbo-Modus</h3>
+              <p>Drücke überall <kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd> für die schwebende Quick-Bar, <kbd>Strg</kbd>+<kbd>Alt</kbd>+<kbd>Space</kbd> für Sprachbefehle, oder tippe hier. Sofortbefehle wie „Scroll runter“ oder „Öffne Downloads“ laufen in &lt; 5 ms ohne KI-Wartezeit.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="side-col" aria-label="Steuerung und Verlauf">
+        <section class="card side-card">
+          <div class="card-head">
+            <h3>0 € Modell-Auswahl</h3>
+            <button id="btnRefreshModels" class="btn small ghost" type="button" title="Lokale Ollama-Modelle neu einlesen">↻</button>
+          </div>
+          <label for="modelSelect" class="muted small">Aktiver Vision-Planner (ohne Abo/Kosten):</label>
+          <select id="modelSelect" class="select-input"></select>
+          <p id="modelHint" class="muted tiny"></p>
+        </section>
+
+        <section class="card side-card controls-card">
+          <div class="card-head"><h3>Skydive &amp; Tempo</h3></div>
+          <div class="control-list">
+            <div class="control-row">
+              <label for="confirmOptInToggle"><span>Permission-Abfrage (Opt-in)</span><small>Aus = Fully Auto (Standard) · Esc×2 stoppt sofort</small></label>
+              <label class="switch"><input type="checkbox" id="confirmOptInToggle"><span class="slider"></span></label>
+            </div>
+            <div class="control-row">
+              <label for="overlayToggle"><span>Agent-Cursor &amp; HUD</span><small>Overlay, Zeichnungen, Confirm-Toast</small></label>
+              <label class="switch"><input type="checkbox" id="overlayToggle" checked><span class="slider"></span></label>
+            </div>
+            <div class="control-row">
+              <label for="fastDeciderToggle"><span>Lokal-Decider (&lt;1 ms)</span><small>Spart 5–20 s pro Aktion</small></label>
+              <label class="switch"><input type="checkbox" id="fastDeciderToggle" checked><span class="slider"></span></label>
+            </div>
+            <div class="control-row">
+              <label for="disableThinkingToggle"><span>Thinking aus (Turbo)</span><small>Standard: aus (90–100 % Erfolg) · an spart ~5–6 s Median (~75 %)</small></label>
+              <label class="switch"><input type="checkbox" id="disableThinkingToggle"><span class="slider"></span></label>
+            </div>
+            <div class="control-row">
+              <label for="uiaToggle"><span>Windows UIA (#N-Klicks)</span><small>Präzise Elemente &amp; Fokus</small></label>
+              <label class="switch"><input type="checkbox" id="uiaToggle" checked><span class="slider"></span></label>
+            </div>
+            <div class="control-row">
+              <label for="ttsToggle"><span>Sprachausgabe (Katja · Windows)</span><small>Natürliche Stimme + Fallback</small></label>
+              <label class="switch"><input type="checkbox" id="ttsToggle"><span class="slider"></span></label>
+            </div>
+            <div class="control-row compact">
+              <label for="langSelect"><span>Sprache</span></label>
+              <select id="langSelect" class="select-compact">
+                <option value="de">Deutsch</option>
+                <option value="en">English</option>
+                <option value="">Auto</option>
+              </select>
+            </div>
+            <div class="control-row compact">
+              <label for="maxTurnsInput"><span>Max. Turns</span></label>
+              <input id="maxTurnsInput" class="num-input" type="number" min="1" max="60" value="30">
+            </div>
+          </div>
+          <button id="btnClearMemory" class="btn small ghost full" type="button">Session-Speicher leeren</button>
+        </section>
+
+        <section class="card side-card">
+          <div class="card-head"><h3>System &amp; Latenzen</h3><span class="tiny" id="cfgBadge"></span></div>
+          <dl class="kv" id="configList"></dl>
+          <button id="btnOpenRuns" class="btn small ghost full" type="button">Log-Ordner öffnen</button>
+        </section>
+
+        <section class="card side-card history-card">
+          <div class="card-head"><h3>Letzte Aufträge</h3></div>
+          <div id="historyList" class="history">
+            <div class="muted small">Noch keine Läufe.</div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <footer>
+      Freefall Desktop v0.2 · lokal auf 127.0.0.1 · <kbd>Esc</kbd> ×2 stoppt den Agenten · SSE Echtzeit-Stream
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
